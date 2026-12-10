@@ -1,4 +1,4 @@
-// Cloudflare Pages project of the landing page (free, at godot-wingman.pages.dev).
+// Cloudflare Pages project of the landing page (free, served at wingman.albis.dev).
 // Deploy from this folder with: bun run deploy
 {
   "name": "godot-wingman",

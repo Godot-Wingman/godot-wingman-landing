@@ -6,7 +6,7 @@
 
 <p align="center">
   The landing page of <a href="https://github.com/Godot-Wingman/godot-wingman">Godot Wingman</a>, live at
-  <a href="https://godot-wingman.pages.dev"><b>godot-wingman.pages.dev</b></a>.
+  <a href="https://wingman.albis.dev"><b>wingman.albis.dev</b></a>.
 </p>
 
 <p align="center">

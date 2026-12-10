@@ -11,7 +11,7 @@ export const CHANGELOG_URL = `${REPOSITORY_URL}/blob/main/CHANGELOG.md`;
 export const ISSUES_URL = `${REPOSITORY_URL}/issues`;
 
 /** Mail sent here is forwarded to the maintainer (Cloudflare Email Routing). The address is put together in the browser, see ContactLink. */
-export const CONTACT_NAME = "contact";
+export const CONTACT_NAME = "wingman";
 export const CONTACT_DOMAIN = "albis.dev";
 
 /**
@@ -65,7 +65,6 @@ export const AI_APPS: AiApp[] = [
   { name: "Claude", logo: CLAUDE_LOGO },
   { name: "Codex", logo: OPENAI_LOGO },
   { name: "Cursor", logo: { kind: "tile-image", src: "/logos/cursor.svg" } },
-  { name: "Gemini", logo: GEMINI_LOGO },
   { name: "Antigravity", logo: { kind: "symbol-image", src: "/logos/antigravity.png" } },
   { name: "Windsurf", logo: { kind: "tile-image", src: "/logos/windsurf.svg" } },
   { name: "GitHub Copilot", logo: { kind: "symbol-path", path: siGithubcopilot.path, color: "#FFFFFF" } },

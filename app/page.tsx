@@ -110,7 +110,7 @@ export default function Home() {
             </h2>
             <p className="section__lead">
               The installer downloads the newest release, checks its SHA-256 checksum and adds Godot Wingman
-              to the AI apps it finds: Codex, Claude Desktop, Claude Code, Cursor, Gemini CLI and Windsurf.
+              to the AI apps it finds: Codex, Claude Desktop, Claude Code, Cursor and Windsurf.
             </p>
             <Install />
             <ol className="next-steps">
