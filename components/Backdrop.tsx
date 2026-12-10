@@ -1,23 +1,16 @@
 "use client";
 /**
- * A calm moving background: a few dozen small points drift very slowly and are joined by
- * faint lines when they come near each other, like the apps, server and editor of the
- * "how it works" picture. It sits behind the page, ignores the mouse, stops while the tab
- * is hidden and is drawn once, still, for people who ask their system for less motion.
+ * The page background: the grid of Godot's 2D editor viewport. Fine lines every cell, a
+ * stronger line every few cells and a small cross where strong lines meet. The grid moves
+ * slower than the page when you scroll, so it sits behind the content like a canvas does.
+ * Nothing animates by itself; it is redrawn only when the window is resized or scrolled.
  */
 import { useEffect, useRef } from "react";
 
-const POINT_DENSITY = 1 / 26000;
-const LINK_DISTANCE = 150;
-const DRIFT_SPEED = 6;
+const CELL_SIZE = 32;
+const CELLS_PER_STRONG_LINE = 6;
+const SCROLL_FOLLOW = 0.25;
 const BLUE = "125, 184, 230";
-
-interface Point {
-  x: number;
-  y: number;
-  velocityX: number;
-  velocityY: number;
-}
 
 export function Backdrop() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -28,12 +21,69 @@ export function Backdrop() {
     if (!canvas || !context) {
       return;
     }
-    const prefersLessMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let points: Point[] = [];
     let width = 0;
     let height = 0;
     let frame = 0;
-    let lastTime = 0;
+
+    function draw() {
+      frame = 0;
+      if (!context) {
+        return;
+      }
+      context.clearRect(0, 0, width, height);
+      const strongSize = CELL_SIZE * CELLS_PER_STRONG_LINE;
+      const offsetY = -(window.scrollY * SCROLL_FOLLOW);
+      const firstColumn = 0;
+      const lastColumn = Math.ceil(width / CELL_SIZE);
+      const firstRow = Math.floor(-offsetY / CELL_SIZE);
+      const lastRow = Math.ceil((height - offsetY) / CELL_SIZE);
+
+      context.lineWidth = 1;
+      for (let column = firstColumn; column <= lastColumn; column += 1) {
+        const isStrong = (column * CELL_SIZE) % strongSize === 0;
+        context.strokeStyle = `rgba(${BLUE}, ${isStrong ? 0.075 : 0.03})`;
+        const x = Math.round(column * CELL_SIZE) + 0.5;
+        context.beginPath();
+        context.moveTo(x, 0);
+        context.lineTo(x, height);
+        context.stroke();
+      }
+      for (let row = firstRow; row <= lastRow; row += 1) {
+        const isStrong = (row * CELL_SIZE) % strongSize === 0;
+        context.strokeStyle = `rgba(${BLUE}, ${isStrong ? 0.075 : 0.03})`;
+        const y = Math.round(row * CELL_SIZE + offsetY) + 0.5;
+        context.beginPath();
+        context.moveTo(0, y);
+        context.lineTo(width, y);
+        context.stroke();
+      }
+
+      context.strokeStyle = `rgba(${BLUE}, 0.22)`;
+      for (let column = firstColumn; column <= lastColumn; column += 1) {
+        if ((column * CELL_SIZE) % strongSize !== 0) {
+          continue;
+        }
+        for (let row = firstRow; row <= lastRow; row += 1) {
+          if ((row * CELL_SIZE) % strongSize !== 0) {
+            continue;
+          }
+          const x = Math.round(column * CELL_SIZE) + 0.5;
+          const y = Math.round(row * CELL_SIZE + offsetY) + 0.5;
+          context.beginPath();
+          context.moveTo(x - 5, y);
+          context.lineTo(x + 5, y);
+          context.moveTo(x, y - 5);
+          context.lineTo(x, y + 5);
+          context.stroke();
+        }
+      }
+    }
+
+    function schedule() {
+      if (!frame) {
+        frame = requestAnimationFrame(draw);
+      }
+    }
 
     function resize() {
       if (!canvas || !context) {
@@ -45,80 +95,16 @@ export function Backdrop() {
       canvas.width = Math.floor(width * ratio);
       canvas.height = Math.floor(height * ratio);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      const count = Math.round(width * height * POINT_DENSITY);
-      points = Array.from({ length: count }, () => {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = DRIFT_SPEED * (0.4 + Math.random() * 0.6);
-        return {
-          x: Math.random() * width,
-          y: Math.random() * height,
-          velocityX: Math.cos(angle) * speed,
-          velocityY: Math.sin(angle) * speed,
-        };
-      });
-    }
-
-    function draw() {
-      if (!context) {
-        return;
-      }
-      context.clearRect(0, 0, width, height);
-      for (let first = 0; first < points.length; first += 1) {
-        const pointA = points[first] as Point;
-        for (let second = first + 1; second < points.length; second += 1) {
-          const pointB = points[second] as Point;
-          const distance = Math.hypot(pointA.x - pointB.x, pointA.y - pointB.y);
-          if (distance < LINK_DISTANCE) {
-            context.strokeStyle = `rgba(${BLUE}, ${0.1 * (1 - distance / LINK_DISTANCE)})`;
-            context.lineWidth = 1;
-            context.beginPath();
-            context.moveTo(pointA.x, pointA.y);
-            context.lineTo(pointB.x, pointB.y);
-            context.stroke();
-          }
-        }
-      }
-      context.fillStyle = `rgba(${BLUE}, 0.22)`;
-      for (const point of points) {
-        context.beginPath();
-        context.arc(point.x, point.y, 1.6, 0, Math.PI * 2);
-        context.fill();
-      }
-    }
-
-    function step(time: number) {
-      const elapsedSeconds = Math.min((time - lastTime) / 1000, 0.1);
-      lastTime = time;
-      for (const point of points) {
-        point.x = (point.x + point.velocityX * elapsedSeconds + width) % width;
-        point.y = (point.y + point.velocityY * elapsedSeconds + height) % height;
-      }
-      draw();
-      frame = requestAnimationFrame(step);
-    }
-
-    function handleVisibility() {
-      cancelAnimationFrame(frame);
-      if (!document.hidden && !prefersLessMotion) {
-        lastTime = performance.now();
-        frame = requestAnimationFrame(step);
-      }
+      schedule();
     }
 
     resize();
-    draw();
-    if (!prefersLessMotion) {
-      frame = requestAnimationFrame((time) => {
-        lastTime = time;
-        step(time);
-      });
-    }
     window.addEventListener("resize", resize);
-    document.addEventListener("visibilitychange", handleVisibility);
+    window.addEventListener("scroll", schedule, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
-      document.removeEventListener("visibilitychange", handleVisibility);
+      window.removeEventListener("scroll", schedule);
     };
   }, []);
 

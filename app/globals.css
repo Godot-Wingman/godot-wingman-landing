@@ -488,6 +488,7 @@ img.app-icon__symbol {
 }
 .hub {
   --hub-icon: clamp(34px, 3.6vw, 44px);
+  overflow-x: clip;
   margin: 0;
   padding: 24px 0 8px;
   perspective: 2400px;
@@ -512,10 +513,11 @@ img.app-icon__symbol {
   width: 64%;
   align-self: center;
 }
-.hub__plate--editor {
+.hub__plate--node.hub__plate--editor {
   width: 58%;
   min-width: 520px;
   align-self: center;
+  gap: 40px;
 }
 .hub__col {
   flex: 1 1 0;
@@ -525,12 +527,6 @@ img.app-icon__symbol {
   flex-direction: column;
   align-items: center;
   text-align: center;
-}
-.hub__col + .hub__col {
-  border-left: 1px solid var(--line-strong);
-}
-.hub__col + .hub__col--other {
-  border-left-style: dashed;
 }
 .hub small {
   display: block;
@@ -578,31 +574,68 @@ img.app-icon__symbol {
 .hub__plate--node > span:not(.app-icon):not(.logo-tile) {
   display: block;
 }
-.hub__sep {
-  width: 1px;
-  align-self: stretch;
-  margin: 0 12px;
-  background: var(--line-strong);
+.hub__brace {
+  display: flex;
+  align-items: flex-start;
+  width: calc(100% - 32px);
+  height: 26px;
+  margin: 12px auto;
+  color: var(--text-faint);
 }
-.hub__line {
-  display: block;
+.hub__brace--narrow {
+  width: 58%;
+  min-width: 520px;
+}
+.hub__brace--flipped {
+  transform: scaleY(-1);
+}
+.hub__brace svg {
   flex: none;
-  width: 2px;
-  height: 30px;
-  margin: 0 auto;
-  background: repeating-linear-gradient(180deg, var(--blue) 0 5px, transparent 5px 11px);
-  background-size: 2px 11px;
-  animation: flow-y 1s linear infinite;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
 }
-@keyframes flow-x {
-  to {
-    background-position-x: 11px;
-  }
+.hub__brace-cap {
+  width: 14px;
 }
-@keyframes flow-y {
-  to {
-    background-position-y: 11px;
-  }
+.hub__brace-cap--right {
+  transform: scaleX(-1);
+}
+.hub__brace-tip {
+  width: 48px;
+}
+.hub__brace-line {
+  flex: 1 1 0;
+  height: 12px;
+  border-bottom: 1.2px solid currentColor;
+}
+.hub__icons li {
+  position: relative;
+}
+.hub__tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  z-index: 5;
+  padding: 3px 9px;
+  border-radius: 2px;
+  background: var(--tip-background);
+  color: var(--tip-color);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity 0.12s ease-out,
+    transform 0.12s ease-out;
+}
+.hub__icons li:hover .hub__tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 .hub__bare {
   display: block;
@@ -926,6 +959,9 @@ img.app-icon__symbol {
 
 /* ---------- Narrow screens ---------- */
 @media (max-width: 860px) {
+  .hub__brace {
+    display: none;
+  }
   .topbar__links a:not(:last-child) {
     display: none;
   }
@@ -972,34 +1008,21 @@ img.app-icon__symbol {
   .hub__col {
     padding: 0;
   }
-  .hub__col + .hub__col {
-    border-left: 0;
-    border-top: 1px solid var(--line-strong);
-    padding-top: 14px;
-  }
-  .hub__col + .hub__col--other {
-    border-top-style: dashed;
-  }
   .hub__plate--node {
     flex-wrap: wrap;
-  }
-  .hub__plate--node > .hub__sep {
-    display: none;
   }
   .hub__plate--editor {
     flex-direction: column;
     gap: 16px;
   }
-  .hub__plate--editor > span:not(.hub__sep) {
+  .hub__plate--editor > span {
     text-align: center;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hub__line {
-    animation: none;
-  }
   .hub__tilt,
+  .hub__tip,
   .hub__icons .app-icon {
     transition: none;
   }

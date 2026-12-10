@@ -27,6 +27,8 @@ export type AppLogo =
 export interface AiApp {
   name: string;
   logo: AppLogo;
+  /** Colors of the label over the icon, taken from the logo: its tile and its symbol. */
+  label: { background: string; color: string };
 }
 
 /** The Godot logo (from the Godot press kit), used only to stand for Godot. */
@@ -45,15 +47,27 @@ const QWEN_LOGO: AppLogo = { kind: "symbol-image", src: "/logos/qwen.png" };
 
 /** The models that do the thinking: from the big providers, or running on your own computer. */
 export const MODELS: AiApp[] = [
-  { name: "Claude", logo: CLAUDE_LOGO },
+  { name: "Claude", logo: CLAUDE_LOGO, label: { background: "#1d2430", color: "#E8845F" } },
   // The Codex app's own tile: the OpenAI symbol on its blue (#3143FF in the app's manifest).
-  { name: "GPT", logo: OPENAI_LOGO },
-  { name: "Gemini", logo: GEMINI_LOGO },
-  { name: "DeepSeek", logo: { kind: "tile-image", src: "/logos/deepseek.png" } },
-  { name: "Kimi", logo: KIMI_LOGO },
-  { name: "Qwen", logo: QWEN_LOGO },
-  { name: "Ollama", logo: { kind: "symbol-path", path: siOllama.path, color: "#FFFFFF" } },
-  { name: "LM Studio", logo: { kind: "tile-image", src: "/logos/lmstudio.png" } },
+  { name: "GPT", logo: OPENAI_LOGO, label: { background: "#3143FF", color: "#FFFFFF" } },
+  { name: "Gemini", logo: GEMINI_LOGO, label: { background: "#1d2430", color: "#7BAAF7" } },
+  {
+    name: "DeepSeek",
+    logo: { kind: "tile-image", src: "/logos/deepseek.png" },
+    label: { background: "#FFFFFF", color: "#4D6BFE" },
+  },
+  { name: "Kimi", logo: KIMI_LOGO, label: { background: "#000000", color: "#FFFFFF" } },
+  { name: "Qwen", logo: QWEN_LOGO, label: { background: "#1d2430", color: "#8B86FF" } },
+  {
+    name: "Ollama",
+    logo: { kind: "symbol-path", path: siOllama.path, color: "#FFFFFF" },
+    label: { background: "#1d2430", color: "#FFFFFF" },
+  },
+  {
+    name: "LM Studio",
+    logo: { kind: "tile-image", src: "/logos/lmstudio.png" },
+    label: { background: "#6459E0", color: "#FFFFFF" },
+  },
 ];
 
 /**
@@ -62,23 +76,59 @@ export const MODELS: AiApp[] = [
  * Antigravity are set up by versions newer than 0.4.6 (see the repository's CHANGELOG).
  */
 export const AI_APPS: AiApp[] = [
-  { name: "Claude", logo: CLAUDE_LOGO },
-  { name: "Codex", logo: OPENAI_LOGO },
-  { name: "Cursor", logo: { kind: "tile-image", src: "/logos/cursor.svg" } },
-  { name: "Antigravity", logo: { kind: "symbol-image", src: "/logos/antigravity.png" } },
-  { name: "Windsurf", logo: { kind: "tile-image", src: "/logos/windsurf.svg" } },
-  { name: "GitHub Copilot", logo: { kind: "symbol-path", path: siGithubcopilot.path, color: "#FFFFFF" } },
-  { name: "Kimi Code", logo: KIMI_LOGO },
-  { name: "Qwen Code", logo: QWEN_LOGO },
+  { name: "Claude", logo: CLAUDE_LOGO, label: { background: "#1d2430", color: "#E8845F" } },
+  { name: "Codex", logo: OPENAI_LOGO, label: { background: "#3143FF", color: "#FFFFFF" } },
+  {
+    name: "Cursor",
+    logo: { kind: "tile-image", src: "/logos/cursor.svg" },
+    label: { background: "#F4F4F1", color: "#1C1C10" },
+  },
+  {
+    name: "Antigravity",
+    logo: { kind: "symbol-image", src: "/logos/antigravity.png" },
+    label: { background: "#1d2430", color: "#5B96F5" },
+  },
+  {
+    name: "Windsurf",
+    logo: { kind: "tile-image", src: "/logos/windsurf.svg" },
+    label: { background: "#F9F3E9", color: "#0B1000" },
+  },
+  {
+    name: "GitHub Copilot",
+    logo: { kind: "symbol-path", path: siGithubcopilot.path, color: "#FFFFFF" },
+    label: { background: "#1d2430", color: "#FFFFFF" },
+  },
+  { name: "Kimi Code", logo: KIMI_LOGO, label: { background: "#000000", color: "#FFFFFF" } },
+  { name: "Qwen Code", logo: QWEN_LOGO, label: { background: "#1d2430", color: "#8B86FF" } },
 ];
 
 /** Other apps that speak MCP; Godot Wingman is added to them by hand (docs/INSTALL.md). */
 export const OTHER_APPS: AiApp[] = [
-  { name: "OpenCode", logo: { kind: "tile-image", src: "/logos/opencode.png" } },
-  { name: "Cline", logo: { kind: "tile-image", src: "/logos/cline.png" } },
-  { name: "Roo Code", logo: { kind: "tile-image", src: "/logos/roo.png" } },
-  { name: "Kilo Code", logo: { kind: "tile-image", src: "/logos/kilo.png" } },
-  { name: "DeepSeek Harness", logo: { kind: "tile-image", src: "/logos/deepseek.png" } },
+  {
+    name: "OpenCode",
+    logo: { kind: "tile-image", src: "/logos/opencode.png" },
+    label: { background: "#131010", color: "#F0F0F0" },
+  },
+  {
+    name: "Cline",
+    logo: { kind: "tile-image", src: "/logos/cline.png" },
+    label: { background: "#282524", color: "#F0F0F0" },
+  },
+  {
+    name: "Roo Code",
+    logo: { kind: "tile-image", src: "/logos/roo.png" },
+    label: { background: "#D8F14B", color: "#000000" },
+  },
+  {
+    name: "Kilo Code",
+    logo: { kind: "tile-image", src: "/logos/kilo.png" },
+    label: { background: "#FAF74F", color: "#000000" },
+  },
+  {
+    name: "DeepSeek Harness",
+    logo: { kind: "tile-image", src: "/logos/deepseek.png" },
+    label: { background: "#FFFFFF", color: "#4D6BFE" },
+  },
 ];
 
 export interface Toolset {

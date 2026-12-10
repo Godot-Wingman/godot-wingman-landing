@@ -4,7 +4,7 @@
  * the models and the AI apps (set up for you, or added by hand); below it the MCP server, then
  * the Godot Wingman addon and the Godot editor. Dashed lines carry a slow flow toward the editor.
  */
-import { type PointerEvent, useRef } from "react";
+import { type CSSProperties, type PointerEvent, useRef } from "react";
 import { AI_APPS, type AiApp, type AppLogo, GODOT_LOGO, MODELS, OTHER_APPS } from "@/lib/content";
 import { WingMark } from "./WingMark";
 
@@ -51,6 +51,26 @@ function PuzzleIcon() {
   );
 }
 
+/** A curly brace that gathers what is above it into what is below it (or, flipped, spreads one thing out). */
+function Brace({ flipped, narrow }: { flipped?: boolean; narrow?: boolean }) {
+  const className = `hub__brace${flipped ? " hub__brace--flipped" : ""}${narrow ? " hub__brace--narrow" : ""}`;
+  return (
+    <div className={className} aria-hidden="true">
+      <svg aria-hidden="true" className="hub__brace-cap" viewBox="0 0 14 26">
+        <path d="M1 0 C1 7 5 11.5 14 11.5" />
+      </svg>
+      <span className="hub__brace-line" />
+      <svg aria-hidden="true" className="hub__brace-tip" viewBox="0 0 48 26">
+        <path d="M0 11.5 C14 11.5 20 14 24 25 C28 14 34 11.5 48 11.5" />
+      </svg>
+      <span className="hub__brace-line" />
+      <svg aria-hidden="true" className="hub__brace-cap hub__brace-cap--right" viewBox="0 0 14 26">
+        <path d="M1 0 C1 7 5 11.5 14 11.5" />
+      </svg>
+    </div>
+  );
+}
+
 /** Icons in a centered grid that is `columns` wide, so the last row sits in the middle. */
 function IconGrid({ apps, columns, dashed }: { apps: AiApp[]; columns: number; dashed?: boolean }) {
   return (
@@ -59,8 +79,17 @@ function IconGrid({ apps, columns, dashed }: { apps: AiApp[]; columns: number; d
       style={{ maxWidth: `calc(${columns} * var(--hub-icon) + ${columns - 1} * 8px)` }}
     >
       {apps.map((app) => (
-        <li key={app.name} title={app.name} aria-label={app.name}>
+        <li
+          key={app.name}
+          aria-label={app.name}
+          style={
+            { "--tip-background": app.label.background, "--tip-color": app.label.color } as CSSProperties
+          }
+        >
           <AppIcon logo={app.logo} />
+          <span className="hub__tip" aria-hidden="true">
+            {app.name}
+          </span>
         </li>
       ))}
     </ul>
@@ -105,7 +134,7 @@ export function AppHub() {
             <p>
               Apps with MCP <small>set up for you</small>
             </p>
-            <IconGrid apps={AI_APPS} columns={5} />
+            <IconGrid apps={AI_APPS} columns={4} />
           </div>
           <div className="hub__col hub__col--other">
             <p>
@@ -114,7 +143,7 @@ export function AppHub() {
             <IconGrid apps={OTHER_APPS} columns={3} dashed />
           </div>
         </div>
-        <span className="hub__line" aria-hidden="true" />
+        <Brace />
         <div className="hub__plate hub__plate--node hub__plate--server">
           <WingMark className="hub__bare" />
           <span>
@@ -122,14 +151,13 @@ export function AppHub() {
             <small>runs on your computer</small>
           </span>
         </div>
-        <span className="hub__line" aria-hidden="true" />
+        <Brace flipped narrow />
         <div className="hub__plate hub__plate--node hub__plate--editor">
           <PuzzleIcon />
           <span>
             <strong>Godot Wingman addon</strong>
-            <small>127.0.0.1, secret token</small>
+            <small>the editor plugin</small>
           </span>
-          <span className="hub__sep" aria-hidden="true" />
           {/* biome-ignore lint/performance/noImgElement: static export, images are served as they are. */}
           <img
             className="hub__bare hub__bare--godot"
