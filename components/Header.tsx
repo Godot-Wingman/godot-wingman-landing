@@ -74,6 +74,7 @@ export function Header() {
             <a href="#how">How it works</a>
             <a href="#install">Install</a>
             <a href="#docs">Docs</a>
+            <a href="#contact">Contact</a>
             <a href={REPOSITORY_URL}>GitHub</a>
           </nav>
         </div>

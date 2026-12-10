@@ -88,6 +88,20 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="contact" className="contact">
+          <div className="wrap contact__inner">
+            <p className="contact__text">
+              <strong>An idea, a question or a bug?</strong> Tell us.
+            </p>
+            <div className="contact__links">
+              <ContactLink className="button button--solid" />
+              <a className="button" href={ISSUES_URL}>
+                GitHub issues
+              </a>
+            </div>
+          </div>
+        </section>
+
         <section id="install" className="section">
           <div className="wrap">
             <h2 className="title">
@@ -117,19 +131,6 @@ export default function Home() {
         <section id="docs" className="section">
           <div className="wrap">
             <Docs />
-          </div>
-        </section>
-        <section id="contact" className="contact">
-          <div className="wrap contact__inner">
-            <p className="contact__text">
-              <strong>An idea, a question or a bug?</strong> Tell us.
-            </p>
-            <div className="contact__links">
-              <ContactLink className="button button--solid" />
-              <a className="button" href={ISSUES_URL}>
-                GitHub issues
-              </a>
-            </div>
           </div>
         </section>
       </main>
