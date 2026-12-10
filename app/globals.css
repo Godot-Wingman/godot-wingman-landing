@@ -235,41 +235,11 @@ pre {
 .hero__shot img {
   border-radius: 12px;
   border: 1px solid var(--line-strong);
-  box-shadow: 0 40px 120px -40px rgb(71 140 191 / 0.35);
 }
 .caption {
   margin: 12px 0 0;
   color: var(--text-faint);
   font-size: 13px;
-}
-
-/* ---------- Strip of tool names ---------- */
-.strip {
-  margin-top: 96px;
-  border-block: 1px solid var(--line);
-  overflow: hidden;
-  padding-block: 22px;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-.strip__track {
-  display: flex;
-  gap: 56px;
-  width: max-content;
-  animation: slide 60s linear infinite;
-}
-.strip__track span {
-  font-size: clamp(18px, 2vw, 24px);
-  font-weight: 500;
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-.strip__track span:nth-child(3n + 1) {
-  color: var(--blue-light);
-}
-@keyframes slide {
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 /* ---------- Sections ---------- */
@@ -466,28 +436,20 @@ pre {
   white-space: nowrap;
 }
 
-/* ---------- How it works: text on the left, the hub on the right ---------- */
-.how {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-  gap: 48px;
-  align-items: center;
-}
-.how .title {
-  margin-bottom: 28px;
-}
+/* ---------- How it works: the layered picture, then four facts ---------- */
 .how__facts {
   list-style: none;
-  margin: 0;
+  margin: 48px 0 0;
   padding: 0;
   display: grid;
-  gap: 18px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
 }
 .how__facts li {
   padding-left: 18px;
   border-left: 2px solid var(--line-strong);
   color: var(--text-muted);
-  font-size: 15.5px;
+  font-size: 15px;
 }
 .how__facts strong {
   display: block;
@@ -495,46 +457,12 @@ pre {
   font-weight: 600;
 }
 
-/* ---------- Hub ---------- */
-.hub {
-  position: relative;
-  margin: 0;
-  aspect-ratio: 1000 / 730;
-  max-width: 100%;
-}
-.hub__lines {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.hub__line {
-  stroke: var(--line-strong);
-  stroke-width: 1.6;
-  stroke-dasharray: 5 9;
-  animation: flow 1.6s linear infinite;
-}
-.hub__line--down {
-  stroke: var(--blue);
-  stroke-width: 2.4;
-}
-@keyframes flow {
-  to {
-    stroke-dashoffset: -28;
-  }
-}
-.hub__node {
-  position: absolute;
-  transform: translate(-50%, -36%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
+/* ---------- Hub: plates in perspective that lean toward the cursor ---------- */
 .app-icon {
+  flex: none;
   display: grid;
   place-items: center;
-  width: clamp(40px, 5.2vw, 62px);
+  width: 42px;
   aspect-ratio: 1;
   border-radius: 24%;
   background: #161b24;
@@ -558,22 +486,146 @@ img.app-icon__symbol {
   width: 64%;
   height: 64%;
 }
-.hub__logo {
-  width: clamp(64px, 8.4vw, 104px);
-  border-color: var(--blue);
-  box-shadow: 0 0 0 6px rgb(71 140 191 / 0.12);
+.hub {
+  --hub-icon: clamp(34px, 3.6vw, 44px);
+  margin: 0;
+  padding: 24px 0 8px;
+  perspective: 2400px;
 }
-.hub__name {
-  padding: 1px 8px;
-  border-radius: 6px;
-  background: var(--ground);
-  font-size: clamp(11px, 1.05vw, 13.5px);
+.hub__tilt {
+  --tilt-x: 7deg;
+  --tilt-y: 0deg;
+  display: flex;
+  flex-direction: column;
+  max-width: 940px;
+  margin: 0 auto;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform-origin: 50% 60%;
+  transition: transform 0.18s ease-out;
+}
+.hub__plate {
+  display: flex;
+  justify-content: center;
+  padding: 8px 16px;
+}
+.hub__plate--server {
+  width: 64%;
+  align-self: center;
+}
+.hub__plate--editor {
+  width: 58%;
+  min-width: 520px;
+  align-self: center;
+}
+.hub__col {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.hub__col + .hub__col {
+  border-left: 1px solid var(--line-strong);
+}
+.hub__col + .hub__col--other {
+  border-left-style: dashed;
+}
+.hub small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
   color: var(--text-muted);
-  white-space: nowrap;
 }
-.hub__name--strong {
-  color: var(--text);
+.hub strong {
+  font-size: 16px;
   font-weight: 600;
+  color: var(--text);
+}
+.hub p {
+  margin: 0 0 12px;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text);
+}
+.hub p small {
+  margin: 2px 0 0;
+}
+.hub__icons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.hub__icons .app-icon {
+  width: var(--hub-icon);
+  transition: transform 0.15s ease-out;
+}
+.hub__icons li:hover .app-icon {
+  transform: translateY(-5px) scale(1.18);
+}
+.hub__icons--dashed .app-icon {
+  border-style: dashed;
+}
+.hub__plate--node {
+  align-items: center;
+  gap: 12px;
+}
+.hub__plate--node > span:not(.app-icon):not(.logo-tile) {
+  display: block;
+}
+.hub__sep {
+  width: 1px;
+  align-self: stretch;
+  margin: 0 12px;
+  background: var(--line-strong);
+}
+.hub__line {
+  display: block;
+  flex: none;
+  width: 2px;
+  height: 30px;
+  margin: 0 auto;
+  background: repeating-linear-gradient(180deg, var(--blue) 0 5px, transparent 5px 11px);
+  background-size: 2px 11px;
+  animation: flow-y 1s linear infinite;
+}
+@keyframes flow-x {
+  to {
+    background-position-x: 11px;
+  }
+}
+@keyframes flow-y {
+  to {
+    background-position-y: 11px;
+  }
+}
+.hub__bare {
+  display: block;
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+.hub__bare.wing-mark {
+  width: 76px;
+  height: auto;
+}
+.hub__puzzle {
+  color: var(--blue-light);
+}
+
+.backdrop,
+.backdrop canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
 }
 
 /* ---------- Install: two wings ---------- */
@@ -734,7 +786,7 @@ img.app-icon__symbol {
   color: var(--text);
 }
 .md {
-  max-width: 820px;
+  max-width: 780px;
   padding: 8px 40px 40px;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -827,6 +879,34 @@ img.app-icon__symbol {
   font-variant-numeric: tabular-nums;
 }
 
+/* ---------- Contact: one row ---------- */
+.contact {
+  padding-block: 72px 8px;
+}
+.contact__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding-block: 24px;
+  border-block: 1px solid var(--line-strong);
+}
+.contact__text {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 18px;
+}
+.contact__text strong {
+  color: var(--text);
+  font-weight: 650;
+}
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 /* ---------- Footer ---------- */
 .footer {
   margin-top: 120px;
@@ -873,18 +953,55 @@ img.app-icon__symbol {
   .md {
     padding: 4px 20px 24px;
   }
-  .how {
+  .how__facts {
     grid-template-columns: minmax(0, 1fr);
   }
-  .hub__name {
+  .hub__tilt {
+    transform: none;
+  }
+  .hub__plate--server,
+  .hub__plate--editor {
+    width: 100%;
+    justify-content: center;
+    min-width: 0;
+  }
+  .hub__plate--apps {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .hub__col {
+    padding: 0;
+  }
+  .hub__col + .hub__col {
+    border-left: 0;
+    border-top: 1px solid var(--line-strong);
+    padding-top: 14px;
+  }
+  .hub__col + .hub__col--other {
+    border-top-style: dashed;
+  }
+  .hub__plate--node {
+    flex-wrap: wrap;
+  }
+  .hub__plate--node > .hub__sep {
     display: none;
+  }
+  .hub__plate--editor {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .hub__plate--editor > span:not(.hub__sep) {
+    text-align: center;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .strip__track,
   .hub__line {
     animation: none;
+  }
+  .hub__tilt,
+  .hub__icons .app-icon {
+    transition: none;
   }
   html {
     scroll-behavior: auto;

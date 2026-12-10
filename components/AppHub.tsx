@@ -1,23 +1,18 @@
+"use client";
 /**
- * "How it works" picture: the AI apps sit on an arc, each one connects to Godot Wingman
- * in the middle, and Godot Wingman connects to the Godot editor below. Every app is shown
- * with its own icon in its own colors; the lines carry a slow flow toward the editor.
+ * "How it works" picture: plates in slight perspective that lean toward the cursor. Top plate:
+ * the models and the AI apps (set up for you, or added by hand); below it the MCP server, then
+ * the Godot Wingman addon and the Godot editor. Dashed lines carry a slow flow toward the editor.
  */
-import { AI_APPS, type AppLogo, GODOT_LOGO } from "@/lib/content";
-import { LogoTile } from "./WingMark";
+import { type PointerEvent, useRef } from "react";
+import { AI_APPS, type AiApp, type AppLogo, GODOT_LOGO, MODELS, OTHER_APPS } from "@/lib/content";
+import { WingMark } from "./WingMark";
 
-const WIDTH = 1000;
-const HEIGHT = 730;
-const HUB = { x: 500, y: 450 };
-const GODOT = { x: 500, y: 660 };
+/** Material Design "extension" (puzzle piece) icon, Apache-2.0; stands for the addon. */
+const PUZZLE_PATH =
+  "M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5C13 2.12 11.88 1 10.5 1S8 2.12 8 3.5V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7 1.49 0 2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5c1.38 0 2.5-1.12 2.5-2.5S21.88 11 20.5 11z";
 
-function placeOnArc(index: number, count: number) {
-  const startDegrees = 198;
-  const endDegrees = 342;
-  const degrees = startDegrees + ((endDegrees - startDegrees) * index) / (count - 1);
-  const radians = (degrees * Math.PI) / 180;
-  return { x: HUB.x + 440 * Math.cos(radians), y: HUB.y + 370 * Math.sin(radians) };
-}
+const BASE_TILT_DEGREES = 7;
 
 export function AppIcon({ logo }: { logo: AppLogo }) {
   if (logo.kind === "tile-image") {
@@ -48,53 +43,103 @@ export function AppIcon({ logo }: { logo: AppLogo }) {
   );
 }
 
-const percentX = (x: number) => `${(x / WIDTH) * 100}%`;
-const percentY = (y: number) => `${(y / HEIGHT) * 100}%`;
+function PuzzleIcon() {
+  return (
+    <svg className="hub__bare hub__puzzle" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d={PUZZLE_PATH} />
+    </svg>
+  );
+}
+
+/** Icons in a centered grid that is `columns` wide, so the last row sits in the middle. */
+function IconGrid({ apps, columns, dashed }: { apps: AiApp[]; columns: number; dashed?: boolean }) {
+  return (
+    <ul
+      className={`hub__icons${dashed ? " hub__icons--dashed" : ""}`}
+      style={{ maxWidth: `calc(${columns} * var(--hub-icon) + ${columns - 1} * 8px)` }}
+    >
+      {apps.map((app) => (
+        <li key={app.name} title={app.name} aria-label={app.name}>
+          <AppIcon logo={app.logo} />
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function AppHub() {
-  const places = AI_APPS.map((_, index) => placeOnArc(index, AI_APPS.length));
+  const tiltRef = useRef<HTMLDivElement>(null);
+
+  function lean(event: PointerEvent<HTMLElement>) {
+    const tilt = tiltRef.current;
+    if (!tilt || event.pointerType === "touch") return;
+    const box = event.currentTarget.getBoundingClientRect();
+    const horizontal = ((event.clientX - box.left) / box.width) * 2 - 1;
+    const vertical = ((event.clientY - box.top) / box.height) * 2 - 1;
+    tilt.style.setProperty("--tilt-x", `${BASE_TILT_DEGREES - vertical * 3}deg`);
+    tilt.style.setProperty("--tilt-y", `${horizontal * 4}deg`);
+  }
+
+  function settle() {
+    const tilt = tiltRef.current;
+    tilt?.style.setProperty("--tilt-x", `${BASE_TILT_DEGREES}deg`);
+    tilt?.style.setProperty("--tilt-y", "0deg");
+  }
+
   return (
     <figure
       className="hub"
-      aria-label="Your AI apps connect to Godot Wingman, which connects to the Godot editor."
+      onPointerMove={lean}
+      onPointerLeave={settle}
+      aria-label="Models run in AI apps. The apps connect to the Godot Wingman MCP server, which talks to the Godot Wingman addon inside the Godot editor."
     >
-      <svg className="hub__lines" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} aria-hidden="true">
-        {places.map((place, index) => (
-          <line
-            key={AI_APPS[index]?.name}
-            className="hub__line"
-            x1={place.x}
-            y1={place.y}
-            x2={HUB.x}
-            y2={HUB.y}
-            style={{ animationDelay: `${index * -0.37}s` }}
-          />
-        ))}
-        <line className="hub__line hub__line--down" x1={HUB.x} y1={HUB.y} x2={GODOT.x} y2={GODOT.y} />
-      </svg>
-
-      {AI_APPS.map((app, index) => {
-        const place = places[index] ?? HUB;
-        return (
-          <div
-            key={app.name}
-            className="hub__node"
-            style={{ left: percentX(place.x), top: percentY(place.y) }}
-          >
-            <AppIcon logo={app.logo} />
-            <span className="hub__name">{app.name}</span>
+      <div className="hub__tilt" ref={tiltRef}>
+        <div className="hub__plate hub__plate--apps">
+          <div className="hub__col">
+            <p>
+              Models <small>cloud or your computer</small>
+            </p>
+            <IconGrid apps={MODELS} columns={4} />
           </div>
-        );
-      })}
-
-      <div className="hub__node hub__node--center" style={{ left: percentX(HUB.x), top: percentY(HUB.y) }}>
-        <LogoTile className="hub__logo" />
-        <span className="hub__name hub__name--strong">Godot Wingman</span>
-      </div>
-
-      <div className="hub__node" style={{ left: percentX(GODOT.x), top: percentY(GODOT.y) }}>
-        <AppIcon logo={GODOT_LOGO} />
-        <span className="hub__name">Godot editor + addon</span>
+          <div className="hub__col">
+            <p>
+              Apps with MCP <small>set up for you</small>
+            </p>
+            <IconGrid apps={AI_APPS} columns={5} />
+          </div>
+          <div className="hub__col hub__col--other">
+            <p>
+              Other MCP apps <small>add it by hand</small>
+            </p>
+            <IconGrid apps={OTHER_APPS} columns={3} dashed />
+          </div>
+        </div>
+        <span className="hub__line" aria-hidden="true" />
+        <div className="hub__plate hub__plate--node hub__plate--server">
+          <WingMark className="hub__bare" />
+          <span>
+            <strong>MCP server</strong>
+            <small>runs on your computer</small>
+          </span>
+        </div>
+        <span className="hub__line" aria-hidden="true" />
+        <div className="hub__plate hub__plate--node hub__plate--editor">
+          <PuzzleIcon />
+          <span>
+            <strong>Godot Wingman addon</strong>
+            <small>127.0.0.1, secret token</small>
+          </span>
+          <span className="hub__sep" aria-hidden="true" />
+          {/* biome-ignore lint/performance/noImgElement: static export, images are served as they are. */}
+          <img
+            className="hub__bare hub__bare--godot"
+            src={GODOT_LOGO.kind === "symbol-image" ? GODOT_LOGO.src : ""}
+            alt=""
+          />
+          <span>
+            <strong>Godot editor</strong>
+          </span>
+        </div>
       </div>
     </figure>
   );

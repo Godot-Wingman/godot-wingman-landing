@@ -2,12 +2,17 @@
  * Facts shown on the page, kept in one place so they are easy to check against the
  * Godot Wingman README. Only verified statements belong here.
  */
-import { siClaude, siGithubcopilot, siOpenai } from "simple-icons";
+import { siClaude, siGithubcopilot, siOllama, siOpenai } from "simple-icons";
 
 export const VERSION = "0.4.6";
 export const REPOSITORY_URL = "https://github.com/Godot-Wingman/godot-wingman";
 export const INSTALL_GUIDE_URL = `${REPOSITORY_URL}/blob/main/docs/INSTALL.md`;
 export const CHANGELOG_URL = `${REPOSITORY_URL}/blob/main/CHANGELOG.md`;
+export const ISSUES_URL = `${REPOSITORY_URL}/issues`;
+
+/** Mail sent here is forwarded to the maintainer (Cloudflare Email Routing). The address is put together in the browser, see ContactLink. */
+export const CONTACT_NAME = "contact";
+export const CONTACT_DOMAIN = "albis.dev";
 
 /**
  * How an app's icon is drawn, in its own colors: a full official tile (an image file in
@@ -27,32 +32,54 @@ export interface AiApp {
 /** The Godot logo (from the Godot press kit), used only to stand for Godot. */
 export const GODOT_LOGO: AppLogo = { kind: "symbol-image", src: "/logos/godot.svg" };
 
-/** The AI apps the installer sets up (and GitHub Copilot in VS Code, set up per project). */
-export const AI_APPS: AiApp[] = [
-  { name: "Claude Code", logo: { kind: "symbol-path", path: siClaude.path, color: "#D97757" } },
-  { name: "Claude Desktop", logo: { kind: "symbol-path", path: siClaude.path, color: "#D97757" } },
+const CLAUDE_LOGO: AppLogo = { kind: "symbol-path", path: siClaude.path, color: "#D97757" };
+const OPENAI_LOGO: AppLogo = {
+  kind: "symbol-path",
+  path: siOpenai.path,
+  color: "#FFFFFF",
+  tileColor: "#3143FF",
+};
+const GEMINI_LOGO: AppLogo = { kind: "symbol-image", src: "/logos/gemini.svg" };
+const KIMI_LOGO: AppLogo = { kind: "tile-image", src: "/logos/kimi.png" };
+const QWEN_LOGO: AppLogo = { kind: "symbol-image", src: "/logos/qwen.png" };
+
+/** The models that do the thinking: from the big providers, or running on your own computer. */
+export const MODELS: AiApp[] = [
+  { name: "Claude", logo: CLAUDE_LOGO },
   // The Codex app's own tile: the OpenAI symbol on its blue (#3143FF in the app's manifest).
-  {
-    name: "Codex",
-    logo: { kind: "symbol-path", path: siOpenai.path, color: "#FFFFFF", tileColor: "#3143FF" },
-  },
-  { name: "Cursor", logo: { kind: "tile-image", src: "/logos/cursor.svg" } },
-  { name: "Gemini CLI", logo: { kind: "symbol-image", src: "/logos/gemini.svg" } },
-  { name: "Windsurf", logo: { kind: "tile-image", src: "/logos/windsurf.svg" } },
-  { name: "GitHub Copilot", logo: { kind: "symbol-path", path: siGithubcopilot.path, color: "#FFFFFF" } },
+  { name: "GPT", logo: OPENAI_LOGO },
+  { name: "Gemini", logo: GEMINI_LOGO },
+  { name: "DeepSeek", logo: { kind: "tile-image", src: "/logos/deepseek.png" } },
+  { name: "Kimi", logo: KIMI_LOGO },
+  { name: "Qwen", logo: QWEN_LOGO },
+  { name: "Ollama", logo: { kind: "symbol-path", path: siOllama.path, color: "#FFFFFF" } },
+  { name: "LM Studio", logo: { kind: "tile-image", src: "/logos/lmstudio.png" } },
 ];
 
-/** Things to ask for, shown in the moving strip under the hero. */
-export const EXAMPLE_REQUESTS = [
-  "Make the player jump higher",
-  "Add a pause menu",
-  "Why does the game crash at level 2?",
-  "Play the level and tell me if it's too hard",
-  "Add a health bar to the HUD",
-  "Make the enemies patrol between two points",
-  "Paint grass on the top of the ground",
-  "Add a sound when a coin is collected",
-  "Export the game for the web",
+/**
+ * Apps with their own MCP support that Godot Wingman sets up. One icon per provider: the Claude
+ * app, Claude Code and Claude's other tools all show as "Claude". Kimi Code, Qwen Code and
+ * Antigravity are set up by versions newer than 0.4.6 (see the repository's CHANGELOG).
+ */
+export const AI_APPS: AiApp[] = [
+  { name: "Claude", logo: CLAUDE_LOGO },
+  { name: "Codex", logo: OPENAI_LOGO },
+  { name: "Cursor", logo: { kind: "tile-image", src: "/logos/cursor.svg" } },
+  { name: "Gemini", logo: GEMINI_LOGO },
+  { name: "Antigravity", logo: { kind: "symbol-image", src: "/logos/antigravity.png" } },
+  { name: "Windsurf", logo: { kind: "tile-image", src: "/logos/windsurf.svg" } },
+  { name: "GitHub Copilot", logo: { kind: "symbol-path", path: siGithubcopilot.path, color: "#FFFFFF" } },
+  { name: "Kimi Code", logo: KIMI_LOGO },
+  { name: "Qwen Code", logo: QWEN_LOGO },
+];
+
+/** Other apps that speak MCP; Godot Wingman is added to them by hand (docs/INSTALL.md). */
+export const OTHER_APPS: AiApp[] = [
+  { name: "OpenCode", logo: { kind: "tile-image", src: "/logos/opencode.png" } },
+  { name: "Cline", logo: { kind: "tile-image", src: "/logos/cline.png" } },
+  { name: "Roo Code", logo: { kind: "tile-image", src: "/logos/roo.png" } },
+  { name: "Kilo Code", logo: { kind: "tile-image", src: "/logos/kilo.png" } },
+  { name: "DeepSeek Harness", logo: { kind: "tile-image", src: "/logos/deepseek.png" } },
 ];
 
 export interface Toolset {

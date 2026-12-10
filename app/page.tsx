@@ -1,17 +1,19 @@
 /**
- * The landing page: hero with a real editor screenshot, a strip of example requests, the key
- * demo, how the apps connect, install, and the README-style technical part.
+ * The landing page: hero with a real editor screenshot, the key demo, how the apps connect, install, and the README-style technical part.
  */
 import { AppHub } from "@/components/AppHub";
+import { Backdrop } from "@/components/Backdrop";
+import { ContactLink } from "@/components/ContactLink";
 import { Docs } from "@/components/Docs";
 import { Header } from "@/components/Header";
 import { Install } from "@/components/Install";
 import { KeyDemo } from "@/components/KeyDemo";
-import { EXAMPLE_REQUESTS, REPOSITORY_URL, VERSION } from "@/lib/content";
+import { ISSUES_URL, REPOSITORY_URL, VERSION } from "@/lib/content";
 
 export default function Home() {
   return (
     <>
+      <Backdrop />
       <Header />
       <main id="top">
         <section className="hero">
@@ -50,14 +52,6 @@ export default function Home() {
           </div>
         </section>
 
-        <div className="strip" aria-hidden="true">
-          <div className="strip__track">
-            {[...EXAMPLE_REQUESTS, ...EXAMPLE_REQUESTS].map((request, index) => (
-              <span key={`${request}-${index < EXAMPLE_REQUESTS.length ? "a" : "b"}`}>“{request}”</span>
-            ))}
-          </div>
-        </div>
-
         <section id="demo" className="section">
           <div className="wrap">
             <h2 className="title">
@@ -69,30 +63,28 @@ export default function Home() {
         </section>
 
         <section id="how" className="section">
-          <div className="wrap how">
-            <div className="how__text">
-              <h2 className="title">
-                One server between your AI and Godot.
-                <span className="title__second"> Everything stays on your computer.</span>
-              </h2>
-              <ul className="how__facts">
-                <li>
-                  <strong>Your AI app starts it.</strong> It talks to Godot Wingman over MCP, like to any
-                  other MCP server.
-                </li>
-                <li>
-                  <strong>The addon opens the editor to it.</strong> Only on 127.0.0.1, and only with a secret
-                  token.
-                </li>
-                <li>
-                  <strong>Several AIs, one editor.</strong> They tell each other what they are changing.
-                </li>
-                <li>
-                  <strong>Nothing leaves your computer.</strong> No accounts, no cloud, no telemetry.
-                </li>
-              </ul>
-            </div>
+          <div className="wrap">
+            <h2 className="title">
+              One server between your AI and Godot.
+              <span className="title__second"> Everything stays on your computer.</span>
+            </h2>
             <AppHub />
+            <ul className="how__facts">
+              <li>
+                <strong>Your AI app starts it.</strong> It talks to Godot Wingman over MCP, like to any other
+                MCP server.
+              </li>
+              <li>
+                <strong>The addon opens the editor to it.</strong> Only on 127.0.0.1, and only with a secret
+                token.
+              </li>
+              <li>
+                <strong>Several AIs, one editor.</strong> They tell each other what they are changing.
+              </li>
+              <li>
+                <strong>Nothing leaves your computer.</strong> No accounts, no cloud, no telemetry.
+              </li>
+            </ul>
           </div>
         </section>
 
@@ -125,6 +117,19 @@ export default function Home() {
         <section id="docs" className="section">
           <div className="wrap">
             <Docs />
+          </div>
+        </section>
+        <section id="contact" className="contact">
+          <div className="wrap contact__inner">
+            <p className="contact__text">
+              <strong>An idea, a question or a bug?</strong> Tell us.
+            </p>
+            <div className="contact__links">
+              <ContactLink className="button button--solid" />
+              <a className="button" href={ISSUES_URL}>
+                GitHub issues
+              </a>
+            </div>
           </div>
         </section>
       </main>
