@@ -72,8 +72,8 @@ export const MODELS: AiApp[] = [
 
 /**
  * Apps with their own MCP support that Godot Wingman sets up. One icon per provider: the Claude
- * app, Claude Code and Claude's other tools all show as "Claude". Kimi Code, Qwen Code and
- * Antigravity are set up by versions newer than 0.4.6 (see the repository's CHANGELOG).
+ * app, Claude Code and Claude's other tools all show as "Claude". Kimi Code, Qwen Code,
+ * Antigravity, Grok Build and Hermes Agent are set up by versions newer than 0.4.6 (see the repository's CHANGELOG).
  */
 export const AI_APPS: AiApp[] = [
   { name: "Claude", logo: CLAUDE_LOGO, label: { background: "#1d2430", color: "#E8845F" } },
@@ -100,6 +100,16 @@ export const AI_APPS: AiApp[] = [
   },
   { name: "Kimi Code", logo: KIMI_LOGO, label: { background: "#000000", color: "#FFFFFF" } },
   { name: "Qwen Code", logo: QWEN_LOGO, label: { background: "#1d2430", color: "#8B86FF" } },
+  {
+    name: "Grok Build",
+    logo: { kind: "symbol-image", src: "/logos/grok.svg" },
+    label: { background: "#1d2430", color: "#FFFFFF" },
+  },
+  {
+    name: "Hermes Agent",
+    logo: { kind: "tile-image", src: "/logos/hermes.png" },
+    label: { background: "#0D1117", color: "#FFFFFF" },
+  },
 ];
 
 /** Other apps that speak MCP; Godot Wingman is added to them by hand (docs/INSTALL.md). */
