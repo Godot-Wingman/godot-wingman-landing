@@ -4,7 +4,7 @@
  */
 import { siClaude, siGithubcopilot, siOllama, siOpenai } from "simple-icons";
 
-export const VERSION = "0.4.6";
+export const VERSION = "0.4.7";
 export const REPOSITORY_URL = "https://github.com/Godot-Wingman/godot-wingman";
 export const INSTALL_GUIDE_URL = `${REPOSITORY_URL}/blob/main/docs/INSTALL.md`;
 export const CHANGELOG_URL = `${REPOSITORY_URL}/blob/main/CHANGELOG.md`;
@@ -77,7 +77,7 @@ export const MODELS: AiApp[] = [
 /**
  * Apps with their own MCP support that Godot Wingman sets up. One icon per provider: the Claude
  * app, Claude Code and Claude's other tools all show as "Claude". Kimi Code, Qwen Code,
- * Antigravity, Grok Build and Hermes Agent are set up by versions newer than 0.4.6 (see the repository's CHANGELOG).
+ * Antigravity, Grok Build and Hermes Agent are set up since 0.4.7.
  */
 export const AI_APPS: AiApp[] = [
   { name: "Claude", logo: CLAUDE_LOGO, label: { background: "#1d2430", color: "#E8845F" } },
