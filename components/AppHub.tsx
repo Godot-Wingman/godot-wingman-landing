@@ -27,7 +27,12 @@ export function AppIcon({ logo }: { logo: AppLogo }) {
     return (
       <span className="app-icon">
         {/* biome-ignore lint/performance/noImgElement: static export, images are served as they are. */}
-        <img className="app-icon__symbol" src={logo.src} alt="" />
+        <img
+          className="app-icon__symbol"
+          src={logo.src}
+          alt=""
+          style={logo.size ? { width: logo.size, height: logo.size } : undefined}
+        />
       </span>
     );
   }

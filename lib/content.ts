@@ -21,7 +21,11 @@ export const CONTACT_DOMAIN = "albis.dev";
  */
 export type AppLogo =
   | { kind: "tile-image"; src: string }
-  | { kind: "symbol-image"; src: string }
+  | {
+      kind: "symbol-image";
+      src: string /** Bigger than the default 64% of the tile, for thin symbols. */;
+      size?: string;
+    }
   | { kind: "symbol-path"; path: string; color: string; tileColor?: string };
 
 export interface AiApp {
@@ -102,7 +106,7 @@ export const AI_APPS: AiApp[] = [
   { name: "Qwen Code", logo: QWEN_LOGO, label: { background: "#1d2430", color: "#8B86FF" } },
   {
     name: "Grok Build",
-    logo: { kind: "symbol-image", src: "/logos/grok.svg" },
+    logo: { kind: "symbol-image", src: "/logos/grok.svg", size: "78%" },
     label: { background: "#1d2430", color: "#FFFFFF" },
   },
   {
