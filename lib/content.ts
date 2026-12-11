@@ -106,7 +106,7 @@ export const AI_APPS: AiApp[] = [
   { name: "Qwen Code", logo: QWEN_LOGO, label: { background: "#082DFF", color: "#FFFFFF" } },
   {
     name: "Grok Build",
-    logo: { kind: "symbol-image", src: "/logos/grok.svg", size: "78%" },
+    logo: { kind: "symbol-image", src: "/logos/grok.svg", size: "68%" },
     label: { background: "#1d2430", color: "#FFFFFF" },
   },
   {
