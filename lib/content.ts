@@ -61,7 +61,7 @@ export const MODELS: AiApp[] = [
     label: { background: "#FFFFFF", color: "#4D6BFE" },
   },
   { name: "Kimi", logo: KIMI_LOGO, label: { background: "#000000", color: "#FFFFFF" } },
-  { name: "Qwen", logo: QWEN_LOGO, label: { background: "#1d2430", color: "#8B86FF" } },
+  { name: "Qwen", logo: QWEN_LOGO, label: { background: "#082DFF", color: "#FFFFFF" } },
   {
     name: "Ollama",
     logo: { kind: "symbol-path", path: siOllama.path, color: "#FFFFFF" },
@@ -103,7 +103,7 @@ export const AI_APPS: AiApp[] = [
     label: { background: "#1d2430", color: "#FFFFFF" },
   },
   { name: "Kimi Code", logo: KIMI_LOGO, label: { background: "#000000", color: "#FFFFFF" } },
-  { name: "Qwen Code", logo: QWEN_LOGO, label: { background: "#1d2430", color: "#8B86FF" } },
+  { name: "Qwen Code", logo: QWEN_LOGO, label: { background: "#082DFF", color: "#FFFFFF" } },
   {
     name: "Grok Build",
     logo: { kind: "symbol-image", src: "/logos/grok.svg", size: "78%" },
