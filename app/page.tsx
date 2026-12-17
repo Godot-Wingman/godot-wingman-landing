@@ -44,10 +44,10 @@ export default function Home() {
               src="/images/editor.png"
               width={1920}
               height={1057}
-              alt="The Godot editor with a small platformer made with Kenney art, and the Godot Wingman panel at the bottom listing the script changes an AI made."
+              alt="The Godot editor with a small platformer scene, and the Godot Wingman panel on the right with a chat between the person and Claude Code."
             />
             <p className="caption">
-              A real screenshot: the Godot editor, and the Wingman panel listing what the AI did.
+              The Godot editor, with the Wingman panel on the right: you write to your AI there.
             </p>
           </div>
         </section>
@@ -66,9 +66,13 @@ export default function Home() {
           <div className="wrap">
             <h2 className="title">
               One server between your AI and Godot.
-              <span className="title__second"> Everything stays on your computer.</span>
+              <span className="title__second"> Both run on your computer.</span>
             </h2>
             <AppHub />
+            <p className="how__builtin">
+              No AI app? <strong>Wingman AI</strong> is built into the panel. It starts with a free model that
+              needs no account, or uses your own API key.
+            </p>
             <ul className="how__facts">
               <li>
                 <strong>Your AI app starts it.</strong> It talks to Godot Wingman over MCP, like to any other
@@ -82,7 +86,8 @@ export default function Home() {
                 <strong>Several AIs, one editor.</strong> They tell each other what they are changing.
               </li>
               <li>
-                <strong>Nothing leaves your computer.</strong> No accounts, no cloud, no telemetry.
+                <strong>No account, no cloud.</strong> Usage counts are sent only if you say yes. What your AI
+                reads goes to its model&apos;s provider.
               </li>
             </ul>
           </div>

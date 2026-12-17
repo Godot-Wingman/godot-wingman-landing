@@ -2,7 +2,7 @@
  * The technical part, laid out like a rendered README (headings, tables, code blocks),
  * with a contents list beside it. Every statement matches the Godot Wingman README.
  */
-import { CHANGELOG_URL, INSTALL_GUIDE_URL, REPOSITORY_URL, TOOLSETS } from "@/lib/content";
+import { CHANGELOG_URL, INSTALL_GUIDE_URL, REPOSITORY_URL, TELEMETRY_URL, TOOLSETS } from "@/lib/content";
 
 const CONTENTS = [
   ["what", "What it does"],
@@ -55,6 +55,12 @@ export function Docs() {
           <li>
             <strong>Works with other AIs</strong>: AIs connected to the same editor tell each other what they
             are changing, and you can write to all of them from the panel.
+          </li>
+          <li>
+            <strong>Wingman AI</strong>: an AI built into the panel, so you do not need an AI app of your own.
+            It runs on <a href="https://opencode.ai">OpenCode</a> (open source) and starts with a free model
+            that needs no account; you can also use your own API key. If OpenCode is not on your computer, the
+            panel downloads it when you press the button and checks it first.
           </li>
         </ul>
 
@@ -147,8 +153,9 @@ export function Docs() {
                                                                               your game`}</code>
         </pre>
         <p>
-          The connection to the editor only listens on <code>127.0.0.1</code> and needs a secret token. Godot
-          Wingman sends nothing about you or your project.
+          The connection to the editor only listens on <code>127.0.0.1</code> and needs a secret token. The
+          only thing Godot Wingman can send about its use are anonymous{" "}
+          <a href={TELEMETRY_URL}>usage counts</a>, and only if you say yes.
         </p>
 
         <h2 id="languages">Languages</h2>
@@ -166,16 +173,19 @@ export function Docs() {
           </li>
         </ul>
         <p>
-          Requires Godot 4.5 or newer. Every change is tested with Godot 4.5.2, 4.6.3 and 4.7.2. Installing by
-          hand: <a href={INSTALL_GUIDE_URL}>installation guide</a>.
+          Requires Godot 4.5 or newer. Every change is tested with Godot 4.5.2, 4.6.3, 4.7.2 and 4.8.
+          Installing by hand: <a href={INSTALL_GUIDE_URL}>installation guide</a>.
         </p>
 
         <h2 id="faq">Questions</h2>
         <h3>Does Godot Wingman send my project anywhere?</h3>
         <p>
-          No: no accounts, no cloud, no telemetry. To tell you about new versions it downloads the list of its
-          releases from GitHub at most once a day (turn it off with <code>--no-update-check</code>). Your AI
-          app is separate: what the AI reads goes to the AI model you use, under that provider's rules.
+          No. It runs on your computer: no accounts, no cloud. The only thing it can send are anonymous usage
+          counts, and only if you say yes once in Godot: which tools ran, how often and with how many errors,
+          never your project, files or prompts (<a href={TELEMETRY_URL}>exactly what is sent</a>). To tell you
+          about new versions it downloads the list of its releases from GitHub at most once a day (turn it off
+          with <code>--no-update-check</code>). The AI is a different matter: what it reads, whether in your
+          AI app or in Wingman AI, goes to the AI model you use, under that provider&apos;s rules.
         </p>
         <h3>Can I sell a game I made with it?</h3>
         <p>

@@ -437,6 +437,15 @@ pre {
 }
 
 /* ---------- How it works: the layered picture, then four facts ---------- */
+.how__builtin {
+  margin: 56px auto 0;
+  max-width: 62ch;
+  text-align: center;
+  color: var(--text-muted);
+}
+.how__builtin strong {
+  color: var(--text);
+}
 .how__facts {
   list-style: none;
   margin: 48px 0 0;

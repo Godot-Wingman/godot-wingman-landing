@@ -4,11 +4,12 @@
  */
 import { siClaude, siGithubcopilot, siOllama, siOpenai } from "simple-icons";
 
-export const VERSION = "0.4.7";
+export const VERSION = "0.5.0";
 export const REPOSITORY_URL = "https://github.com/Godot-Wingman/godot-wingman";
 export const INSTALL_GUIDE_URL = `${REPOSITORY_URL}/blob/main/docs/INSTALL.md`;
 export const CHANGELOG_URL = `${REPOSITORY_URL}/blob/main/CHANGELOG.md`;
 export const ISSUES_URL = `${REPOSITORY_URL}/issues`;
+export const TELEMETRY_URL = `${REPOSITORY_URL}/blob/main/docs/TELEMETRY.md`;
 
 /** Mail sent here is forwarded to the maintainer (Cloudflare Email Routing). The address is put together in the browser, see ContactLink. */
 export const CONTACT_NAME = "wingman";
@@ -151,11 +152,11 @@ export interface Toolset {
   summary: string;
 }
 
-/** From the server's list_toolsets answer (121 tools in 20 toolsets). */
+/** From the server's list_toolsets answer (127 tools in 20 toolsets). */
 export const TOOLSETS: Toolset[] = [
   {
     name: "core",
-    count: 16,
+    count: 18,
     summary:
       "Status, opening projects, toolset switching, editor GDScript, logs, editor screenshots, Godot docs. Always on.",
   },
@@ -237,8 +238,9 @@ export const TOOLSETS: Toolset[] = [
   },
   {
     name: "3d",
-    count: 5,
-    summary: "Primitive meshes, sky and sun presets, collision for models, aiming cameras and lights.",
+    count: 9,
+    summary:
+      "Primitive meshes, sky and sun, model collision, aiming cameras and lights, camera setups, GridMaps, particles and navigation baking.",
   },
   {
     name: "shader",
