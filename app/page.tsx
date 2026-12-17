@@ -66,7 +66,7 @@ export default function Home() {
           <div className="wrap">
             <h2 className="title">
               One server between your AI and Godot.
-              <span className="title__second"> Both run on your computer.</span>
+              <span className="title__second"> Godot Wingman runs on your computer.</span>
             </h2>
             <AppHub />
             <p className="how__builtin">
