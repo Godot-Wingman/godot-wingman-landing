@@ -140,17 +140,23 @@ export function Docs() {
           The panel lists every change and can put scripts, scenes, resources and settings back to how they
           were. When you press Ctrl+Z, change something by hand or go back, the AI is told with its next step:
         </p>
-        <pre>
+        <pre className="md__wrap">
           <code>{`News from the Godot editor since your last tool call:
 - The person undid "Move Coin3" (Ctrl+Z). It was your change.`}</code>
         </pre>
 
         <h2 id="chain">How it connects</h2>
         <pre>
-          <code>{`Your AI app ──MCP (stdio)──▶ godot-wingman ──WebSocket, 127.0.0.1 + token──▶ Godot editor + addon
-                                                                                  │ debugger
-                                                                                  ▼
-                                                                              your game`}</code>
+          <code>{`Your AI app
+  │ MCP (stdio)
+  ▼
+godot-wingman
+  │ WebSocket, 127.0.0.1 + token
+  ▼
+Godot editor + addon
+  │ debugger
+  ▼
+your game`}</code>
         </pre>
         <p>
           The connection to the editor only listens on <code>127.0.0.1</code> and needs a secret token. The

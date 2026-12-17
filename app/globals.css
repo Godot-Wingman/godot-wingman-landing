@@ -886,6 +886,9 @@ img.app-icon__symbol {
   font-size: 13px;
   line-height: 1.6;
 }
+.md pre.md__wrap {
+  white-space: pre-wrap;
+}
 .md pre code {
   padding: 0;
   border: 0;
@@ -997,6 +1000,13 @@ img.app-icon__symbol {
   }
   .md {
     padding: 4px 20px 24px;
+  }
+  .md th,
+  .md td {
+    padding: 8px 7px;
+  }
+  .md table {
+    font-size: 13px;
   }
   .how__facts {
     grid-template-columns: minmax(0, 1fr);
