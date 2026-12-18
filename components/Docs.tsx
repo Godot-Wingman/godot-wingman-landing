@@ -2,7 +2,15 @@
  * The technical part, laid out like a rendered README (headings, tables, code blocks),
  * with a contents list beside it. Every statement matches the Godot Wingman README.
  */
-import { CHANGELOG_URL, INSTALL_GUIDE_URL, REPOSITORY_URL, TELEMETRY_URL, TOOLSETS } from "@/lib/content";
+import {
+  CHANGELOG_URL,
+  COMPARISON_URL,
+  INSTALL_GUIDE_URL,
+  REPOSITORY_URL,
+  TELEMETRY_URL,
+  TOOLS_LIST_URL,
+  TOOLSETS,
+} from "@/lib/content";
 
 const CONTENTS = [
   ["what", "What it does"],
@@ -67,7 +75,8 @@ export function Docs() {
         <h2 id="toolsets">Toolsets</h2>
         <p>
           {toolCount} tools in {TOOLSETS.length} toolsets. The AI turns on only the groups it needs (
-          <code>list_toolsets</code>, <code>toggle_toolsets</code>), which keeps its context small.
+          <code>list_toolsets</code>, <code>toggle_toolsets</code>), which keeps its context small. Every tool
+          is listed in <a href={TOOLS_LIST_URL}>TOOLS.md</a>.
         </p>
         <div className="md__table">
           <table>
@@ -192,6 +201,11 @@ your game`}</code>
           about new versions it downloads the list of its releases from GitHub at most once a day (turn it off
           with <code>--no-update-check</code>). The AI is a different matter: what it reads, whether in your
           AI app or in Wingman AI, goes to the AI model you use, under that provider&apos;s rules.
+        </p>
+        <h3>How is it different from other Godot MCP servers?</h3>
+        <p>
+          There are several, and they make different choices. We keep a dated list of facts with sources:{" "}
+          <a href={COMPARISON_URL}>how Godot Wingman and the others differ</a>.
         </p>
         <h3>Can I sell a game I made with it?</h3>
         <p>

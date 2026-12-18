@@ -9,6 +9,8 @@ export const REPOSITORY_URL = "https://github.com/Godot-Wingman/godot-wingman";
 export const INSTALL_GUIDE_URL = `${REPOSITORY_URL}/blob/main/docs/INSTALL.md`;
 export const CHANGELOG_URL = `${REPOSITORY_URL}/blob/main/CHANGELOG.md`;
 export const ISSUES_URL = `${REPOSITORY_URL}/issues`;
+export const TOOLS_LIST_URL = `${REPOSITORY_URL}/blob/main/docs/TOOLS.md`;
+export const COMPARISON_URL = `${REPOSITORY_URL}/blob/main/docs/COMPARISON.md`;
 export const TELEMETRY_URL = `${REPOSITORY_URL}/blob/main/docs/TELEMETRY.md`;
 
 /** Mail sent here is forwarded to the maintainer (Cloudflare Email Routing). The address is put together in the browser, see ContactLink. */
