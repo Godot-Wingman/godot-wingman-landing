@@ -15,6 +15,8 @@ const monoFont = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://wingman.albis.dev"),
+  alternates: { canonical: "/" },
   title: "Godot Wingman",
   description:
     "A free MCP server that lets your AI app use the Godot editor: build scenes, write scripts, run and play the game.",
