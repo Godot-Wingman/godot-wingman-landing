@@ -4,7 +4,7 @@
  */
 import { siClaude, siGithubcopilot, siOllama, siOpenai } from "simple-icons";
 
-export const VERSION = "0.5.0";
+export const VERSION = "0.6.0";
 export const REPOSITORY_URL = "https://github.com/Godot-Wingman/godot-wingman";
 export const INSTALL_GUIDE_URL = `${REPOSITORY_URL}/blob/main/docs/INSTALL.md`;
 export const CHANGELOG_URL = `${REPOSITORY_URL}/blob/main/CHANGELOG.md`;
@@ -154,13 +154,13 @@ export interface Toolset {
   summary: string;
 }
 
-/** From the server's list_toolsets answer (127 tools in 20 toolsets). */
+/** From the server's list_toolsets answer (130 tools in 20 toolsets). */
 export const TOOLSETS: Toolset[] = [
   {
     name: "core",
-    count: 18,
+    count: 21,
     summary:
-      "Status, opening projects, toolset switching, editor GDScript, logs, editor screenshots, Godot docs. Always on.",
+      "Status, checkpoints, opening projects, toolset switching, editor GDScript, logs, editor screenshots, Godot docs. Always on.",
   },
   {
     name: "scene",
