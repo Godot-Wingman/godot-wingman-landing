@@ -295,81 +295,74 @@ export interface DemoStep {
 }
 
 /**
- * A real session building a small platformer with Kenney's Pixel Platformer art (CC0):
- * these calls ran against the editor and returned these results and pictures.
+ * A real session on the author's own game: these calls ran against the editor and the running
+ * game, and returned these results and pictures (long inputs and results are shortened with \u2026).
  */
 export const DEMO_STEPS: DemoStep[] = [
   {
     key: "1",
-    prompt: "Build a level with the Kenney tiles in art/.",
+    prompt: "Make it night and light the lanterns.",
     calls: [
       {
-        tool: "create_scene",
-        input: '{"path": "res://main.tscn"}',
-        result: '{"created": "res://main.tscn"}',
-      },
-      {
-        tool: "create_tileset",
-        input: '{"texture": "res://art/tiles.png", "tile_size": [18, 18], "collision": true}',
-        result: '{"tiles": 180, "assigned_to": "Ground"}',
-      },
-      { tool: "set_tiles", input: '{"node_path": "Ground", "rectangles": [...]}', result: '{"placed": 372}' },
-      { tool: "take_editor_screenshot", input: '{"view": "2d"}', result: "2d view, 1490x932" },
-    ],
-    moreCalls: 11,
-    image: "/images/level.png",
-    imageAlt:
-      "The level in the Godot editor: grass and dirt ground with a gap, floating platforms, trees and clouds (cropped from the screenshot).",
-  },
-  {
-    key: "2",
-    prompt: "Add a player that runs and jumps, coins and a score. Then play it.",
-    calls: [
-      {
-        tool: "create_script",
-        input: '{"path": "res://player.gd", "attach_to": "Player"}',
-        result: '{"valid": true}',
+        tool: "set_properties",
+        input: '{"node_path": "Sun", "properties": {"light_energy": 0.45, "light_color": "#7f9dff"}}',
+        result: '{"changed": {"light_color": \u2026, "light_energy": 0.45}}',
       },
       {
         tool: "add_node",
-        input: '{"type": "res://coin.tscn", "name": "Coin2"}',
-        result: '{"added": "Coin2"}',
+        input: '{"type": "OmniLight3D", "name": "TavernLight", "parent_path": "Lights", \u2026}',
+        result: '{"added": "Lights/TavernLight"}',
       },
-      { tool: "run_game", input: "{}", result: '{"running": true, "scene": "main"}' },
+      {
+        tool: "run_game",
+        input: '{"scene": "res://scenes/harbour.tscn"}',
+        result: '{"running": true, \u2026}',
+      },
+      { tool: "take_game_screenshot", input: "{}", result: "Game view 1280x720" },
+    ],
+    moreCalls: 10,
+    image: "/images/harbour-night.webp",
+    imageAlt:
+      "The harbour village at night: warm light from the campfire, the tavern and the lanterns, a ship at the pier on dark blue water.",
+  },
+  {
+    key: "2",
+    prompt: "Play the game: go and talk to the merchant.",
+    calls: [
+      { tool: "run_game", input: "{}", result: '{"running": true, \u2026}' },
       {
         tool: "input_sequence",
         input:
-          '{"steps": [{"press": "action:move_right"}, {"wait_until": "…x > 286"}, {"tap": "action:jump"}]}',
+          '{"steps": [{"press": "action:move_left"}, {"wait_until": "\'Talk\' in scene.prompt_text"}, \u2026, {"tap": "key:F"}]}',
         result:
-          '{"performed": ["pressed action:move_right", "waited until … (2.26s)", "tapped action:jump"]}',
+          '{"performed": ["pressed action:move_left", "waited until \'Talk\' in scene.prompt_text (0.9s)", \u2026, "tapped key:F"]}',
       },
+      { tool: "take_game_screenshot", input: "{}", result: "Game view 1280x720" },
     ],
-    moreCalls: 32,
-    image: "/images/game-coins.png",
+    moreCalls: 2,
+    image: "/images/merchant-talk.webp",
     imageAlt:
-      "The running game: the green character in the middle of a jump over a gap, the score shows 3 of 9 coins.",
+      "The running game: the player stands by the merchant in a town square, and the conversation is open with its answers.",
   },
   {
     key: "3",
-    prompt: "Let the player jump twice in the air.",
+    prompt: "Speed up the player, then fell a tree.",
     calls: [
       {
         tool: "edit_script",
-        input:
-          '{"path": "res://player.gd", "old_text": "…and is_on_floor():", "new_text": "…and jumps_left > 0:"}',
-        result: '{"valid": true}',
+        input: '{"path": "res://scripts/player.gd", "old_text": "speed := 6.5", "new_text": "speed := 7.5"}',
+        result: '{"edited": "res://scripts/player.gd", "valid": true}',
       },
-      { tool: "validate_script", input: '{"path": "res://player.gd"}', result: '{"valid": true}' },
-      { tool: "run_game", input: "{}", result: '{"running": true}' },
       {
         tool: "input_sequence",
         input:
-          '{"steps": [{"press": "action:move_right"}, …, {"tap": "action:jump"}, {"wait_seconds": 0.32}, {"tap": "action:jump"}]}',
-        result: '{"performed": ["tapped action:jump", "waited 0.32s", "tapped action:jump"]}',
+          '{"steps": [{"mouse_drag": {\u2026, "seconds": 4.2}}, {"wait_until": "\u2026.count(\'wood\') > 12"}]}',
+        result: '{"performed": ["dragged \u2026", "waited until \u2026.count(\'wood\') > 12"]}',
       },
+      { tool: "take_game_screenshot", input: "{}", result: "Game view 1280x720" },
     ],
     moreCalls: 3,
-    image: "/images/game-double-jump.png",
-    imageAlt: "The running game: after two jumps the character is high above the platforms, next to a cloud.",
+    image: "/images/tree-felled.webp",
+    imageAlt: "The running game: a tree falls next to the player in a forest, and the game shows +5 Wood.",
   },
 ];

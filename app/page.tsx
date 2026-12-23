@@ -41,10 +41,10 @@ export default function Home() {
           <div className="wrap hero__shot">
             {/* biome-ignore lint/performance/noImgElement: static export, images are served as they are. */}
             <img
-              src="/images/editor.png"
+              src="/images/editor.webp"
               width={1920}
-              height={1057}
-              alt="The Godot editor with a small platformer scene, and the Godot Wingman panel on the right with a chat between the person and Claude Code."
+              height={1080}
+              alt="The Godot editor with a harbour village in 3D, and the Godot Wingman panel on the right with a chat between the person and Claude Code."
             />
             <p className="caption">
               The Godot editor, with the Wingman panel on the right: you write to your AI there.
@@ -150,8 +150,8 @@ export default function Home() {
           </p>
           <p>
             Wing shape: “Feathered wing” by Lorc,{" "}
-            <a href="https://game-icons.net/1x1/lorc/feathered-wing.html">game-icons.net</a>, CC BY 3.0. Game
-            art: “Pixel Platformer” by Kenney, CC0. App logos come from their makers and Simple Icons. No
+            <a href="https://game-icons.net/1x1/lorc/feathered-wing.html">game-icons.net</a>, CC BY 3.0. The
+            game in the pictures is the author's own. App logos come from their makers and Simple Icons. No
             tracking on this page.
           </p>
           <p>
