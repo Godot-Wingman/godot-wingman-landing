@@ -1,8 +1,0 @@
-# Godot Wingman
-
-> Godot Wingman is a free, local MCP server and Godot editor addon that lets AI apps (Claude Code, Claude Desktop, Codex, Cursor, Windsurf and other MCP clients) use the Godot 4 editor: build scenes, write scripts, run and play the game, read errors. Unofficial community project, AGPL-3.0, Godot 4.5 and newer.
-
-- [Website](https://wingman.albis.dev/): what it does and how to install it
-- [Source code and README](https://github.com/Godot-Wingman/godot-wingman): server, tools, install guide, changelog
-- [Godot editor addon](https://github.com/Godot-Wingman/godot-wingman-addon): the part that runs inside Godot
-- [Telemetry](https://github.com/Godot-Wingman/godot-wingman/blob/main/docs/TELEMETRY.md): off unless you say yes once; exactly what is sent

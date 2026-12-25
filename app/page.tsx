@@ -1,6 +1,7 @@
 /**
  * The landing page: hero with a real editor screenshot, the key demo, how the apps connect, install, and the README-style technical part.
  */
+import type { Metadata } from "next";
 import { AppHub } from "@/components/AppHub";
 import { Backdrop } from "@/components/Backdrop";
 import { ContactLink } from "@/components/ContactLink";
@@ -8,11 +9,36 @@ import { Docs } from "@/components/Docs";
 import { Header } from "@/components/Header";
 import { Install } from "@/components/Install";
 import { KeyDemo } from "@/components/KeyDemo";
-import { ISSUES_URL, REPOSITORY_URL, VERSION } from "@/lib/content";
+import { StructuredData } from "@/components/StructuredData";
+import { DESCRIPTION, ISSUES_URL, REPOSITORY_URL, VERSION } from "@/lib/content";
+
+const TITLE = "Godot Wingman: free Godot MCP server for Claude, Codex, Cursor";
+const PREVIEW_IMAGE = {
+  url: "/images/preview.jpg",
+  width: 1200,
+  height: 630,
+  alt: "The Godot editor with a harbour village in 3D and the Godot Wingman panel on the right.",
+};
+
+export const metadata: Metadata = {
+  title: TITLE,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Godot Wingman",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [PREVIEW_IMAGE],
+  },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [PREVIEW_IMAGE] },
+  robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },
+};
 
 export default function Home() {
   return (
     <>
+      <StructuredData />
       <Backdrop />
       <Header />
       <main id="top">
@@ -24,9 +50,9 @@ export default function Home() {
               <span className="hero__second"> It builds, plays and fixes your game.</span>
             </h1>
             <p className="hero__lead">
-              Godot Wingman is a free MCP server that runs on your computer. Your AI app sees the editor,
-              builds scenes, writes and checks scripts, runs the game, plays it with real input, then reads
-              the errors.
+              Godot Wingman is a free Godot MCP server that runs on your computer. Your AI app sees the
+              editor, builds scenes, writes and checks scripts, runs the game, plays it with real input, then
+              reads the errors.
             </p>
             <div className="hero__actions">
               <a className="button button--solid" href="#install">
@@ -44,6 +70,7 @@ export default function Home() {
               src="/images/editor.webp"
               width={1920}
               height={1080}
+              fetchPriority="high"
               alt="The Godot editor with a harbour village in 3D, and the Godot Wingman panel on the right with a chat between the person and Claude Code."
             />
             <p className="caption">

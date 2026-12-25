@@ -2,15 +2,9 @@
  * The technical part, laid out like a rendered README (headings, tables, code blocks),
  * with a contents list beside it. Every statement matches the Godot Wingman README.
  */
-import {
-  CHANGELOG_URL,
-  COMPARISON_URL,
-  INSTALL_GUIDE_URL,
-  REPOSITORY_URL,
-  TELEMETRY_URL,
-  TOOLS_LIST_URL,
-  TOOLSETS,
-} from "@/lib/content";
+import { Fragment } from "react";
+import { INSTALL_GUIDE_URL, TELEMETRY_URL, TOOLS_LIST_URL, TOOLSETS } from "@/lib/content";
+import { QUESTIONS } from "@/lib/faq";
 
 const CONTENTS = [
   ["what", "What it does"],
@@ -20,6 +14,21 @@ const CONTENTS = [
   ["languages", "Languages"],
   ["faq", "Questions"],
 ] as const;
+
+/** Shows the links and code words of an answer (see lib/faq.ts). */
+function renderAnswer(answer: string) {
+  return answer.split(/(\[[^\]]+\]\([^)]+\)|`[^`]+`)/).map((part) => {
+    const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (link) {
+      return (
+        <a key={part} href={link[2]}>
+          {link[1]}
+        </a>
+      );
+    }
+    return part.startsWith("`") ? <code key={part}>{part.slice(1, -1)}</code> : part;
+  });
+}
 
 export function Docs() {
   const toolCount = TOOLSETS.reduce((sum, toolset) => sum + toolset.count, 0);
@@ -193,36 +202,12 @@ your game`}</code>
         </p>
 
         <h2 id="faq">Questions</h2>
-        <h3>Does Godot Wingman send my project anywhere?</h3>
-        <p>
-          No. It runs on your computer: no accounts, no cloud. The only thing it can send are anonymous usage
-          counts, and only if you say yes once in Godot: which tools ran, how often and with how many errors,
-          never your project, files or prompts (<a href={TELEMETRY_URL}>exactly what is sent</a>). To tell you
-          about new versions it downloads the list of its releases from GitHub at most once a day (turn it off
-          with <code>--no-update-check</code>). The AI is a different matter: what it reads, whether in your
-          AI app or in Wingman AI, goes to the AI model you use, under that provider&apos;s rules.
-        </p>
-        <h3>How is it different from other Godot MCP servers?</h3>
-        <p>
-          There are several, and they make different choices. We keep a dated list of facts with sources:{" "}
-          <a href={COMPARISON_URL}>how Godot Wingman and the others differ</a>.
-        </p>
-        <h3>Can I sell a game I made with it?</h3>
-        <p>
-          Yes. The addon is an editor tool and is not included in exported games (a test checks this on every
-          change). Your game's code and assets are yours, under any license you choose.
-        </p>
-        <h3>Is the code the AI writes for me under the AGPL?</h3>
-        <p>
-          No. The AGPL-3.0 covers Godot Wingman's own files: the server and the{" "}
-          <code>addons/godot_wingman</code> folder. This is a summary, not legal advice.
-        </p>
-        <h3>How does it get updated?</h3>
-        <p>
-          When a new version is out, the AI tells you and installs it if you agree. The download is checked
-          against the release's SHA-256 checksums. You can also run <code>godot-wingman update</code>. See the{" "}
-          <a href={CHANGELOG_URL}>changelog</a> and the <a href={REPOSITORY_URL}>source</a>.
-        </p>
+        {QUESTIONS.map(({ question, answer }) => (
+          <Fragment key={question}>
+            <h3>{question}</h3>
+            <p>{renderAnswer(answer)}</p>
+          </Fragment>
+        ))}
       </article>
     </div>
   );

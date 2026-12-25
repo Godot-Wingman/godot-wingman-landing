@@ -4,7 +4,12 @@
  */
 import { siClaude, siGithubcopilot, siOllama, siOpenai } from "simple-icons";
 
-export const VERSION = "0.6.1";
+export const VERSION = "0.6.2";
+export const SITE_URL = "https://wingman.albis.dev";
+/** One sentence for search results, link previews and structured data. */
+export const DESCRIPTION =
+  "Free, open-source Godot MCP server: Claude Code, Codex, Cursor and other AI apps build scenes, write scripts, play your game and fix errors in the Godot 4 editor.";
+export const STORE_URL = "https://store.godotengine.org/asset/albis0/godot-wingman/";
 export const REPOSITORY_URL = "https://github.com/Godot-Wingman/godot-wingman";
 export const INSTALL_GUIDE_URL = `${REPOSITORY_URL}/blob/main/docs/INSTALL.md`;
 export const CHANGELOG_URL = `${REPOSITORY_URL}/blob/main/CHANGELOG.md`;
