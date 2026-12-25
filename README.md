@@ -34,16 +34,23 @@ Every push to `main` builds the site and uploads it to Cloudflare Pages
 (Cloudflare Pages: Edit) and the repository variable `CLOUDFLARE_ACCOUNT_ID`.
 `bun run deploy` does the same from a computer logged in with `bunx wrangler login`.
 
+## Where things are
+
+- `lib/content.ts`: the version number, the lists of apps and the texts of the page.
+- `lib/faq.ts`: the questions and answers. The page, the data for search engines and the text for AI assistants all use them.
+- `/llms.txt` and `/llms-full.txt`: the facts of the page as plain text for AI assistants, built from the same files.
+- `/sitemap.xml` and `/robots.txt`: for search engines.
+
 ## Rules for the content
 
 - Every statement on the page must match the [Godot Wingman README](https://github.com/Godot-Wingman/godot-wingman#readme).
-- The screenshots in `public/images` are real: they were taken through Godot Wingman's own tools.
+- The screenshots in `public/images` are real: they show the author's own game in Godot with Godot Wingman.
 
 ## License and credits
 
-The site code is under the [GNU AGPL-3.0](LICENSE), like Godot Wingman. The logos and game art below belong to their owners and keep their own terms.
+The site code is under the [GNU AGPL-3.0](LICENSE), like Godot Wingman. The logos below belong to their owners and keep their own terms.
 
 - Wing shape: "Feathered wing" by Lorc, [game-icons.net](https://game-icons.net), CC BY 3.0.
-- Game art in the screenshots: [Pixel Platformer](https://kenney.nl/assets/pixel-platformer) by Kenney, CC0.
+- Game in the screenshots: the author's own.
 - App logos: from their makers and [Simple Icons](https://simpleicons.org).
 - Godot logo: from the [Godot press kit](https://godotengine.org/press/), used only to stand for Godot.
